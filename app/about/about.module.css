@@ -1,0 +1,55 @@
+.page {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  padding-block: clamp(2rem, 5vw, 4rem) clamp(5rem, 10vw, 8rem);
+  align-items: start;
+}
+.head {
+  grid-column: 1 / -1;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+.portrait {
+  grid-column: 1 / 5;
+  position: sticky;
+  top: 6.5rem;
+}
+.body {
+  grid-column: 6 / 12;
+  display: grid;
+  gap: 2rem;
+}
+.opening {
+  font-size: var(--step-2);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  max-width: 22ch;
+}
+.quote {
+  margin: 1rem 0;
+  padding-left: 1.5rem;
+  border-left: 2px solid var(--mustard);
+  max-width: 30ch;
+}
+.go {
+  margin-top: 1rem;
+}
+.second {
+  grid-column: 7 / 12;
+  margin-top: clamp(4rem, 8vw, 7rem);
+}
+
+@media (max-width: 900px) {
+  .portrait {
+    grid-column: 1 / 9;
+    position: static;
+    margin-bottom: 3rem;
+  }
+  .body {
+    grid-column: 1 / -1;
+  }
+  .second {
+    grid-column: 4 / -1;
+  }
+}

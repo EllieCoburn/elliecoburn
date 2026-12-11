@@ -1,0 +1,56 @@
+.page {
+  padding-block: clamp(3rem, 7vw, 6rem) clamp(5rem, 10vw, 8rem);
+  display: grid;
+  gap: 1.5rem;
+}
+.kicker {
+  color: var(--bronze-ink);
+  font-weight: 600;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  row-gap: 3rem;
+  margin-top: clamp(2rem, 5vw, 4rem);
+}
+.slip {
+  grid-column: 1 / 6;
+  background: var(--paper);
+  border-top: 3px solid var(--mustard);
+  padding: 1.2rem 1.4rem;
+  align-self: start;
+}
+.slip > div {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  gap: 0.75rem;
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--rule);
+}
+.slip > div:first-child {
+  border-top: 0;
+}
+.slip dt {
+  color: var(--ink-2);
+  font-size: var(--step--1);
+}
+.slip dd {
+  font-weight: 500;
+}
+.next {
+  grid-column: 7 / 13;
+  display: grid;
+  gap: 1.25rem;
+}
+.next ol {
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.6rem;
+}
+@media (max-width: 900px) {
+  .slip,
+  .next {
+    grid-column: 1 / -1;
+  }
+}

@@ -1,0 +1,420 @@
+.page {
+  padding-block: clamp(2rem, 5vw, 4rem) clamp(5rem, 10vw, 8rem);
+}
+.head {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  align-items: end;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+.head h1 {
+  grid-column: 1 / 8;
+}
+.head p {
+  grid-column: 8 / 13;
+  padding-bottom: 0.5rem;
+}
+
+.notice {
+  background: var(--paper);
+  border-left: 2px solid var(--mustard);
+  padding: 0.9rem 1.1rem;
+  margin-bottom: 2rem;
+  max-width: 48rem;
+}
+.textButton {
+  background: none;
+  border: 0;
+  padding: 0.35rem 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border-bottom: 1px solid var(--rule-strong);
+}
+.textButton:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  align-items: start;
+}
+.steps {
+  grid-column: 1 / 8;
+  display: grid;
+  gap: clamp(3rem, 6vw, 4.5rem);
+}
+.step {
+  border-top: 1px solid var(--rule-strong);
+  padding-top: 1.1rem;
+  scroll-margin-top: 6rem;
+  transition: opacity 0.3s;
+}
+.step[data-disabled="true"] {
+  opacity: 0.45;
+}
+.stepHead {
+  font-size: var(--step-2);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+  display: flex;
+  gap: 0.75rem;
+  align-items: baseline;
+}
+.stepHead > span {
+  font-size: var(--step--1);
+  font-weight: 500;
+  color: var(--bronze-ink);
+  letter-spacing: 0;
+  min-width: 1rem;
+}
+
+/* Kinds of session: a row of words, the chosen one underlined. */
+.families {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.5rem;
+  margin-bottom: 1.25rem;
+}
+.familyTab {
+  background: none;
+  border: 0;
+  font: inherit;
+  color: var(--ink-2);
+  padding: 0.3rem 0;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+}
+.familyTab[aria-selected="true"] {
+  color: var(--ink);
+  border-bottom-color: var(--mustard);
+}
+.familyTab:hover {
+  color: var(--ink);
+}
+
+.options {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--rule);
+}
+.option {
+  display: grid;
+  grid-template-columns: 1.4rem minmax(0, 1fr) auto;
+  column-gap: 0.75rem;
+  align-items: baseline;
+  padding: 0.9rem 0.5rem 0.9rem 0;
+  border-top: 1px solid var(--rule);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.option:hover {
+  background: rgb(235 229 219 / 0.6);
+}
+.option[data-on="true"] {
+  background: var(--paper);
+}
+.option input {
+  appearance: none;
+  width: 0.95rem;
+  height: 0.95rem;
+  margin: 0 0 0 0.4rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 50%;
+  transform: translateY(0.12rem);
+  display: grid;
+  place-content: center;
+}
+.option input:checked {
+  border-color: var(--ink);
+}
+.option input:checked::after {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.oName {
+  font-size: 1.12rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.oPrice {
+  font-weight: 500;
+}
+.oNote {
+  grid-column: 2 / -1;
+}
+
+/* Due months */
+.dueMonths {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+  gap: 0.5rem;
+}
+.dueMonths > p {
+  grid-column: 1 / -1;
+  margin-top: 0.75rem;
+}
+.due {
+  display: grid;
+  gap: 0.15rem;
+  text-align: left;
+  background: transparent;
+  border: 1px solid var(--rule);
+  padding: 0.8rem 0.9rem;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.due:hover:not(:disabled) {
+  border-color: var(--rule-strong);
+}
+.due[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+.due[aria-pressed="true"] :global(.muted) {
+  color: rgb(235 229 219 / 0.7);
+}
+.due:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+/* Calendar */
+.calendar {
+  max-width: 34rem;
+}
+.calHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 1rem;
+}
+.monthName {
+  font-size: var(--step-1);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.weekdays,
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.weekdays span {
+  text-align: center;
+  font-size: var(--step--1);
+  color: var(--ink-2);
+  padding-bottom: 0.4rem;
+}
+.days {
+  border-top: 1px solid var(--rule);
+  transition: opacity 0.2s;
+}
+.days[data-loading="true"] {
+  opacity: 0.4;
+}
+.day {
+  aspect-ratio: 1;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  font: inherit;
+  font-size: 1.05rem;
+  color: var(--ink);
+  cursor: pointer;
+  position: relative;
+}
+.day:not(:disabled)::after {
+  /* a small mark under open dates, like a sun on the horizon */
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 22%;
+  width: 0.9rem;
+  height: 2px;
+  margin-left: -0.45rem;
+  background: var(--mustard);
+}
+.day:hover:not(:disabled) {
+  background: var(--paper);
+}
+.day:disabled {
+  color: rgb(43 35 32 / 0.28);
+  cursor: default;
+}
+.day[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.day[aria-pressed="true"]::after {
+  background: var(--paper);
+}
+.days > span {
+  border-bottom: 1px solid var(--rule);
+}
+
+.dayDetail {
+  margin-top: 1.25rem;
+  padding: 1rem 1.1rem;
+  background: var(--paper);
+  display: grid;
+  gap: 0.4rem;
+}
+.dayName {
+  font-size: var(--step-1);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.times {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 0.25rem;
+}
+.time {
+  background: transparent;
+  border: 1px solid var(--rule-strong);
+  font: inherit;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  color: inherit;
+}
+.time[aria-checked="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+/* Details */
+.fields {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem var(--gutter);
+}
+.wide {
+  grid-column: 1 / -1;
+}
+.trap {
+  position: absolute;
+  left: -9999px;
+}
+.error {
+  margin-top: 1.5rem;
+  padding: 0.8rem 1rem;
+  border-left: 2px solid #9b3b22;
+  background: var(--paper);
+  color: #7a2c18;
+}
+.submitRow {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.recap {
+  display: none;
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+}
+
+/* The slip */
+.slip {
+  grid-column: 9 / 13;
+  position: sticky;
+  top: 6.5rem;
+  background: var(--paper);
+  padding: 1.4rem 1.5rem 1.6rem;
+  border-top: 3px solid var(--mustard);
+}
+.slipHead {
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+.slip dl > div {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 0.55rem 0;
+  border-top: 1px solid var(--rule);
+}
+.slip dt {
+  font-size: var(--step--1);
+  color: var(--ink-2);
+  padding-top: 0.1rem;
+}
+.slip dd {
+  font-weight: 500;
+}
+.slip .due2 {
+  border-top: 1px solid var(--rule-strong);
+  margin-top: 0.4rem;
+  padding-top: 0.8rem;
+}
+.slip .due2 dd {
+  font-size: var(--step-2);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.slip > p {
+  margin-top: 1rem;
+}
+
+@media (max-width: 1100px) {
+  .head h1,
+  .head p {
+    grid-column: 1 / -1;
+  }
+  .head p {
+    margin-top: 1rem;
+  }
+  .steps {
+    grid-column: 1 / -1;
+  }
+  /* On narrower screens a one-line recap sits right above the button instead of the slip. */
+  .slip {
+    display: none;
+  }
+  .recap {
+    display: block;
+  }
+}
+
+@media (max-width: 700px) {
+  .hideSm {
+    display: none;
+  }
+  .families {
+    gap: 0.2rem 1.1rem;
+  }
+  .fields {
+    grid-template-columns: 1fr;
+  }
+  .submitRow {
+    grid-template-columns: 1fr;
+  }
+  .submitRow :global(.button) {
+    width: 100%;
+    justify-content: center;
+  }
+  .day {
+    font-size: 0.98rem;
+  }
+}

@@ -1,0 +1,370 @@
+/* ---------- Opening spread ---------- */
+
+.hero {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  padding-top: clamp(2rem, 5vw, 4.5rem);
+}
+
+.title {
+  grid-column: 1 / 11;
+  grid-row: 1;
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+
+.heroMain {
+  grid-column: 5 / 13;
+  grid-row: 2 / 4;
+  margin-right: calc(var(--margin) * -1);
+}
+
+.heroSecond {
+  grid-column: 1 / 4;
+  grid-row: 2;
+  align-self: end;
+  margin-top: 6rem;
+}
+
+.heroText {
+  grid-column: 1 / 5;
+  grid-row: 3;
+  padding-top: 2.5rem;
+  padding-right: 1rem;
+}
+
+.heroGo {
+  margin-top: 1.75rem;
+}
+
+.heroSun {
+  grid-column: 5 / 10;
+  grid-row: 4;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  color: var(--ink-2);
+  }
+
+.sunIcon {
+  width: 2.6rem;
+  flex: none;
+}
+
+/* ---------- Index ---------- */
+
+.index {
+  padding-top: clamp(6rem, 12vw, 11rem);
+}
+.indexIntro {
+  margin-top: 1rem;
+  max-width: 22rem;
+}
+
+/* ---------- Essay ---------- */
+
+.essay {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  padding-block: clamp(6rem, 12vw, 11rem);
+}
+.essayA {
+  grid-column: 2 / 6;
+  grid-row: 1 / 3;
+}
+.quote {
+  grid-column: 7 / 12;
+  grid-row: 1;
+  align-self: center;
+  margin: 0;
+  padding-block: 2rem;
+}
+.quote footer {
+  margin-top: 1.25rem;
+}
+.essayB {
+  grid-column: 7 / 13;
+  grid-row: 2;
+  margin-right: calc(var(--margin) * -1);
+  margin-top: 2rem;
+}
+
+/* ---------- Births ---------- */
+
+.births {
+  padding-block: clamp(5rem, 10vw, 9rem);
+}
+.birthsGrid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  align-items: center;
+}
+.birthsPhoto {
+  grid-column: 1 / 7;
+  margin-left: calc(var(--margin) * -1);
+}
+.birthsText {
+  grid-column: 8 / 13;
+  display: grid;
+  gap: 1.75rem;
+}
+.weeks ol {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  border-bottom: 1px solid rgb(232 223 209 / 0.25);
+}
+.weeks li {
+  padding: 0.4rem 0 0.6rem;
+  text-align: center;
+  color: var(--night-2);
+  font-size: 0.95rem;
+  position: relative;
+}
+.weeks li[data-on="true"] {
+  color: var(--night-text);
+}
+.weeks li[data-on="true"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 3px;
+  background: var(--mustard);
+}
+.weeks figcaption {
+  margin-top: 0.6rem;
+}
+.birthsMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding-top: 0.5rem;
+}
+
+/* ---------- Booking ---------- */
+
+.book {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  padding-block: clamp(6rem, 12vw, 10rem);
+  row-gap: 3rem;
+}
+.bookText {
+  grid-column: 1 / 6;
+  display: grid;
+  gap: 1.25rem;
+  align-content: start;
+}
+.bookList {
+  grid-column: 7 / 13;
+  padding-top: 0.6rem;
+}
+.bookListHead {
+  font-family: var(--text);
+  font-weight: 400;
+    font-size: var(--step--1);
+  color: var(--ink-2);
+  margin-bottom: 0.5rem;
+}
+.evening {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 1.5rem;
+  align-items: baseline;
+  padding: 1rem 0;
+  border-top: 1px solid var(--rule);
+  text-decoration: none;
+}
+.bookList li:last-child .evening {
+  border-bottom: 1px solid var(--rule);
+}
+.eveningDate {
+  font-family: var(--display);
+  font-size: var(--step-1);
+  font-weight: 500;
+}
+.evening:hover .eveningDate {
+  color: var(--bronze-ink);
+}
+.short {
+  display: none;
+}
+.bookAll {
+  margin-top: 2rem;
+}
+
+/* ---------- About ---------- */
+
+.about {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  align-items: end;
+  padding-bottom: clamp(6rem, 12vw, 10rem);
+}
+.aboutPhoto {
+  grid-column: 2 / 5;
+}
+.aboutText {
+  grid-column: 6 / 11;
+  display: grid;
+  gap: 1.25rem;
+  padding-bottom: 1rem;
+}
+
+/* ---------- Tablet ---------- */
+
+@media (max-width: 1100px) {
+  .title {
+    grid-column: 1 / -1;
+  }
+  .heroMain {
+    grid-column: 4 / 13;
+  }
+  .heroSecond {
+    grid-column: 1 / 4;
+  }
+  .heroText {
+    grid-column: 1 / 8;
+  }
+  .heroSun {
+    grid-column: 1 / -1;
+    grid-row: 4;
+    margin-top: 2rem;
+  }
+  .essayA {
+    grid-column: 1 / 6;
+  }
+  .quote {
+    grid-column: 7 / 13;
+  }
+  .birthsPhoto {
+    grid-column: 1 / 7;
+  }
+  .birthsText {
+    grid-column: 7 / 13;
+  }
+  .bookText,
+  .bookList {
+    grid-column: 1 / -1;
+  }
+  .bookText {
+    max-width: 40rem;
+  }
+  .aboutPhoto {
+    grid-column: 1 / 5;
+  }
+  .aboutText {
+    grid-column: 6 / 13;
+  }
+}
+
+/* ---------- Phone ---------- */
+
+@media (max-width: 700px) {
+  .hero {
+    padding-top: 1.5rem;
+  }
+  .title {
+    margin-bottom: 1.5rem;
+    font-size: clamp(2.9rem, 13.5vw, 4rem);
+  }
+  .heroMain {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin-inline: calc(var(--margin) * -1);
+  }
+  .heroText {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    padding: 1.75rem 0 0;
+  }
+  /* The second photograph steps out to the right, under the text, like a print tucked into an album. */
+  .heroSecond {
+    grid-column: 6 / 13;
+    grid-row: 4;
+    margin-top: 2.5rem;
+  }
+  .heroSun {
+    grid-column: 1 / 6;
+    grid-row: 4;
+    align-self: end;
+    flex-direction: column;
+    align-items: flex-start;
+    margin: 0;
+    font-size: 0.85rem;
+  }
+  .sunIcon {
+    width: 2.2rem;
+  }
+
+  .essay {
+    row-gap: 0;
+  }
+  .essayA {
+    grid-column: 1 / 10;
+    grid-row: 1;
+  }
+  .quote {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    padding-block: 2.5rem;
+  }
+  .essayB {
+    grid-column: 3 / -1;
+    grid-row: 3;
+    margin-top: 0;
+  }
+
+  .births {
+    padding-top: 0;
+  }
+  .birthsPhoto {
+    grid-column: 1 / -1;
+    margin-inline: calc(var(--margin) * -1);
+    margin-bottom: 2.5rem;
+  }
+  .long {
+    display: none;
+  }
+  .short {
+    display: inline;
+  }
+  .birthsText {
+    grid-column: 1 / -1;
+  }
+
+  .evening {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 0.1rem;
+  }
+  .evening > :nth-child(3) {
+    grid-column: 2;
+    font-size: var(--step--1);
+  }
+  .evening > :nth-child(2) {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .eveningDate {
+    grid-row: 1 / 3;
+    align-self: center;
+  }
+
+  .about {
+    row-gap: 2rem;
+  }
+  .aboutPhoto {
+    grid-column: 1 / 9;
+  }
+  .aboutText {
+    grid-column: 1 / -1;
+  }
+}
